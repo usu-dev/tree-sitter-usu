@@ -1,0 +1,160 @@
+==================
+Basic assignment
+==================
+.key value
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (word)))
+
+==================
+Nested keys
+==================
+.meta.description text
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (dot_delimiter)
+      (identifier))
+    (word)))
+
+==================
+Quoted strings
+==================
+.key "quoted value"
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (quoted_string)))
+
+==================
+Arrays and Blocks
+==================
+.arr [1 2 3]
+.obj { .k v }
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (array
+      (number)
+      (number)
+      (number)))
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (block
+      (assignment
+        (key
+          (dot_delimiter)
+          (identifier))
+        (word)))))
+
+==================
+Modifiers
+==================
+.key+ v
+.key[0] v
+.key > v
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (append_modifier))
+    (word))
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (index_modifier
+        (number)))
+    (word))
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (fold_modifier))
+    (word)))
+
+==================
+Folded Array
+==================
+.key [> v]
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (array
+      (word))))
+
+==================
+Complex paths
+==================
+.map.list[0].key val
+.array-indexed[0][0] val
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (dot_delimiter)
+      (identifier)
+      (index_modifier
+        (number))
+      (dot_delimiter)
+      (identifier))
+    (word))
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier)
+      (index_modifier
+        (number))
+      (index_modifier
+        (number)))
+    (word)))
+
+==================
+Null value
+==================
+.value null
+
+---
+
+(source_file
+  (assignment
+    (key
+      (dot_delimiter)
+      (identifier))
+    (null)))

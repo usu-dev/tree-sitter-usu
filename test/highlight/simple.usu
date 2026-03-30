@@ -1,0 +1,115 @@
+#(
+# ^ comment
+  A block comment that can span multiple lines 
+)#
+# ^ comment
+
+.meta { .title A Simple Usu Document .author Linus }
+# <- punctuation.special
+#^ property
+#     ^ punctuation.bracket
+#       ^ punctuation.special
+#        ^ property
+#                                    ^ punctuation.special
+#                                     ^ property
+#                                                  ^ punctuation.bracket
+
+.`backtick quoted key` `backtick quoted value`
+# <- punctuation.special
+# ^ property
+#                      ^ string
+
+.'single quoted key' 'single quoted value'
+# <- punctuation.special
+# ^ property
+#                    ^ string
+
+."double quoted key" "double quoted value"
+# <- punctuation.special
+# ^ property
+#                    ^ string
+
+# a nested key will be merged with the above table
+# ^ comment
+.meta.description
+# <- punctuation.special
+#^ property
+#    ^ punctuation.special
+#     ^ property
+  testable base case for usu-nim library and binary
+# ^ string
+  for more robust tests please see the official suite
+# ^ string
+
+.steps {
+# <- punctuation.special
+#^ property
+#      ^ punctuation.bracket
+  .one "First Step"
+# ^ punctuation.special
+#  ^ property
+#      ^ string
+  .two 'inine jStep'
+# ^ punctuation.special
+#  ^ property
+#      ^ string
+  .three `Third Step`
+# ^ punctuation.special
+#  ^ property
+#        ^ string
+  .four "uh oh"
+# ^ punctuation.special
+#  ^ property
+#       ^ string
+}
+# <- punctuation.bracket
+
+.numbers [1 2 3] # these are actually just strings but who's counting
+# <- punctuation.special
+#^ property
+#        ^ punctuation.bracket
+#         ^ number
+#           ^ number
+#             ^ number
+#              ^ punctuation.bracket
+#                ^ comment
+
+.numbers+ 7 # appends the number to .numbers
+# <- punctuation.special
+#^ property
+#       ^ operator
+#         ^ number
+#           ^ comment
+
+.numbers[0] 2 # sets the number at number index 0 to 2
+# <- punctuation.special
+#^ property
+#       ^ punctuation.bracket
+#        ^ number
+#         ^ punctuation.bracket
+#           ^ number
+#             ^ comment
+
+.folded-list [>
+# <- punctuation.special
+#^ property
+#            ^ punctuation.bracket
+  this list
+# ^ string
+  is also "a possibility" here a quoted
+# ^ string
+  string is one 'atom' or value
+# ^ string
+]
+# <- punctuation.bracket
+
+.meta.short-description >
+# <- punctuation.special
+#^ property
+#    ^ punctuation.special
+#     ^ property
+#                       ^ operator
+  Not disimiliar from the above
+# ^ string
+  except it will eventually contain no newlines
+# ^ string

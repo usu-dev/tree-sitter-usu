@@ -1,0 +1,40 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "usu",
+      "camelcase": "Usu",
+      "title": "Usu",
+      "scope": "source.usu",
+      "file-types": [
+        "usu"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^usu$",
+      "class-name": "TreeSitterUsu"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "usu stores usu",
+    "authors": [
+      {
+        "name": "Daylin Morgan",
+        "email": "me@dayl.in"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/usu-dev/tree-sitter-usu"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
